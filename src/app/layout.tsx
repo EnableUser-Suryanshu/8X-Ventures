@@ -106,7 +106,14 @@ d.addEventListener('DOMContentLoaded',sweep);
 window.addEventListener('load',sweep);
 }catch(x){}`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+  structuredData,
+}: {
+  children: React.ReactNode;
+  /** The `@structuredData` slot: JSON-LD for the pages that have some. */
+  structuredData: React.ReactNode;
+}) {
   return (
     /* suppressHydrationWarning: the bootstrap script below adds `js-reveal`
        and `js-img` to <html> before React hydrates, an expected mismatch.
@@ -129,6 +136,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP }} />
+        {structuredData}
       </head>
       <body className="min-h-dvh bg-white antialiased">
         <a
